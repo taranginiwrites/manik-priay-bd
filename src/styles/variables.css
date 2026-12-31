@@ -1,0 +1,53 @@
+:root {
+  /* Dreamy Baby-Pink Coquette Romantic Palette */
+  --pink-baby: #f8c8dc;
+  --pink-blush: #f4afc8;
+  --pink-rose: #efa6bd;
+  --pink-cotton: #ffe1ec;
+  --cream-white: #fff9f7;
+  --lavender: #e8ddfb;
+  --peach: #ffdccb;
+  --rose-gold: #d9a0a8;
+  --champagne: #f4d9a6;
+  --champagne-deep: #c99e5b;
+
+  /* Blush Velvet Curtain Tones */
+  --velvet-highlight: #f9d5e5;
+  --velvet-mid: #e89cb8;
+  --velvet-dark: #c97193;
+  --velvet-shadow: #9b496b;
+
+  /* Gold & Rose-Gold Accents */
+  --gold-bright: #fff1cc;
+  --gold-primary: #f4d9a6;
+  --gold-deep: #d4a66a;
+  --gold-shadow: #9e733c;
+
+  /* Readable Romantic Text */
+  --text-primary: #5e2b42;
+  --text-secondary: #7d455e;
+  --text-light: #fff9f7;
+
+  /* Typography */
+  --font-script: 'Brush Script MT', 'Segoe Script', 'Snell Roundhand', 'Georgia', cursive;
+  --font-rounded: 'Quicksand', 'Nunito', 'SF Pro Rounded', 'Trebuchet MS', system-ui, sans-serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+
+  /* Safe areas */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  /* Z-index layers */
+  --z-bg: 1;
+  --z-stage: 10;
+  --z-video: 20;
+  --z-curtain: 30;
+  --z-tassel: 40;
+  --z-gif: 45;
+  --z-balloon: 60;
+  --z-audience: 65;
+  --z-celebration: 80;
+  --z-controls: 90;
+}

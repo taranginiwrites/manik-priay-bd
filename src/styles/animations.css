@@ -1,0 +1,69 @@
+@keyframes ambientPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(1.5deg);
+  }
+}
+
+@keyframes cloudDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(24px, -10px, 0) scale(1.04);
+  }
+}
+
+@keyframes tasselSway {
+  0%,
+  100% {
+    transform: rotate(-2.8deg);
+  }
+  50% {
+    transform: rotate(3.2deg);
+  }
+}
+
+@keyframes shimmerGlow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 8px rgba(244, 217, 166, 0.65));
+  }
+  50% {
+    filter: drop-shadow(0 0 18px rgba(255, 241, 204, 0.98));
+  }
+}
+
+@keyframes fairyTwinkle {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-animated {
+    animation: none !important;
+  }
+}

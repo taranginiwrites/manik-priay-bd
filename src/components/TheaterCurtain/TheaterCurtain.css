@@ -1,0 +1,355 @@
+.theater-stage {
+  z-index: var(--z-curtain);
+  background: radial-gradient(
+      ellipse at 50% 18%,
+      rgba(255, 249, 247, 0.72) 0%,
+      transparent 55%
+    ),
+    radial-gradient(
+      ellipse at 50% 55%,
+      #fce2ec 0%,
+      #f5c2d7 55%,
+      #e6a6c0 100%
+    );
+  pointer-events: auto;
+}
+
+.stage-spotlight-rays {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: conic-gradient(
+      from 165deg at 30% -10%,
+      transparent 0deg,
+      rgba(255, 241, 204, 0.25) 14deg,
+      transparent 30deg
+    ),
+    conic-gradient(
+      from 175deg at 70% -10%,
+      transparent 0deg,
+      rgba(255, 241, 204, 0.25) 14deg,
+      transparent 30deg
+    );
+}
+
+.stage-heart-bokeh {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(circle at 22% 38%, rgba(255, 249, 247, 0.35) 0%, transparent 18%),
+    radial-gradient(circle at 78% 42%, rgba(255, 249, 247, 0.32) 0%, transparent 18%),
+    radial-gradient(circle at 50% 62%, rgba(244, 217, 166, 0.28) 0%, transparent 22%);
+}
+
+.curtain-valance {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: clamp(30px, 6dvh, 56px);
+  z-index: 36;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    #b56584 0%,
+    #e89cb8 52%,
+    #d47f9f 88%,
+    var(--rose-gold) 94%,
+    var(--champagne) 100%
+  );
+  box-shadow: 0 8px 24px rgba(155, 73, 107, 0.28);
+}
+
+.fairy-lights-garland {
+  position: absolute;
+  top: clamp(24px, 5dvh, 48px);
+  left: 0;
+  right: 0;
+  z-index: 37;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0 3vw;
+  pointer-events: none;
+}
+
+.fairy-bulb {
+  width: clamp(8px, 1.1vw, 12px);
+  height: clamp(8px, 1.1vw, 12px);
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 15%, var(--gold-bright) 60%, var(--champagne) 100%);
+  box-shadow: 0 0 10px 3px rgba(255, 241, 204, 0.85),
+    0 0 20px 6px rgba(244, 217, 166, 0.45);
+  animation: fairyTwinkle 2.4s ease-in-out infinite;
+}
+
+.fairy-bulb:nth-child(2n) {
+  animation-delay: -0.9s;
+}
+
+.fairy-bulb:nth-child(3n) {
+  animation-delay: -1.6s;
+}
+
+.curtain-panel {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.6%;
+  z-index: 32;
+  will-change: transform;
+  background-image: linear-gradient(
+      180deg,
+      rgba(155, 73, 107, 0.22) 0%,
+      rgba(255, 249, 247, 0.08) 30%,
+      rgba(155, 73, 107, 0.08) 70%,
+      rgba(155, 73, 107, 0.34) 100%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      var(--velvet-shadow) 0px,
+      var(--velvet-dark) 12px,
+      var(--velvet-mid) 28px,
+      var(--velvet-highlight) 42px,
+      var(--velvet-mid) 56px,
+      var(--velvet-dark) 70px,
+      var(--velvet-shadow) 82px
+    );
+  box-shadow: inset 0 0 50px rgba(155, 73, 107, 0.35);
+}
+
+.curtain-panel--left {
+  left: 0;
+  transform-origin: left center;
+  border-right: 4px solid var(--rose-gold);
+  box-shadow: inset -14px 0 28px rgba(155, 73, 107, 0.35),
+    6px 0 26px rgba(155, 73, 107, 0.25);
+}
+
+.curtain-panel--right {
+  right: 0;
+  transform-origin: right center;
+  border-left: 4px solid var(--rose-gold);
+  box-shadow: inset 14px 0 28px rgba(155, 73, 107, 0.35),
+    -6px 0 26px rgba(155, 73, 107, 0.25);
+}
+
+.curtain-gold-trim {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: clamp(8px, 1.4dvh, 14px);
+  background: linear-gradient(
+    90deg,
+    var(--rose-gold) 0%,
+    var(--gold-bright) 50%,
+    var(--rose-gold) 100%
+  );
+  opacity: 0.95;
+}
+
+.curtain-center-seam {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    180deg,
+    rgba(155, 73, 107, 0.45),
+    rgba(255, 241, 204, 0.85) 50%,
+    rgba(155, 73, 107, 0.45)
+  );
+  z-index: 33;
+  pointer-events: none;
+}
+
+/* Single Centered Vertical Pull Rope */
+.vertical-rope-station--center {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: var(--z-tassel);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: none;
+}
+
+.rope-pulley {
+  width: clamp(26px, 3.4vw, 36px);
+  height: clamp(20px, 2.8dvh, 28px);
+  border-radius: 0 0 12px 12px;
+  background: linear-gradient(
+    180deg,
+    var(--gold-deep) 0%,
+    var(--gold-bright) 55%,
+    var(--champagne) 100%
+  );
+  border: 1.5px solid var(--gold-bright);
+  box-shadow: 0 6px 16px rgba(155, 73, 107, 0.35),
+    0 0 16px rgba(244, 217, 166, 0.6);
+}
+
+.rope-assembly {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform;
+}
+
+.rope-cord {
+  width: clamp(7px, 0.9vw, 11px);
+  height: clamp(140px, 34dvh, 300px);
+  margin-top: -70px;
+  border-radius: 5px;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--gold-deep) 0px,
+    var(--gold-bright) 4px,
+    var(--champagne) 8px,
+    var(--gold-shadow) 12px
+  );
+  box-shadow: 0 4px 16px rgba(155, 73, 107, 0.32),
+    0 0 14px rgba(255, 241, 204, 0.65);
+  transition: filter 0.18s ease;
+}
+
+.rope-cord--tension {
+  filter: brightness(1.18) drop-shadow(0 0 16px rgba(255, 241, 204, 1));
+}
+
+.tassel-handle {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+  background: radial-gradient(
+    circle at 50% 45%,
+    rgba(255, 249, 247, 0.42) 0%,
+    transparent 68%
+  );
+  border: none;
+  padding: 8px 18px 14px;
+  margin-top: -6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 68px;
+  min-height: 96px;
+  transition: transform 0.18s ease, filter 0.18s ease;
+  animation: tasselSway 3.2s ease-in-out infinite,
+    shimmerGlow 2.6s ease-in-out infinite;
+  transform-origin: top center;
+}
+
+.tassel-handle:hover {
+  transform: scale(1.07);
+}
+
+.tassel-handle--grabbed {
+  cursor: grabbing;
+  animation: none;
+  transform: scale(1.12);
+  filter: drop-shadow(0 0 24px rgba(255, 241, 204, 1));
+}
+
+.tassel-handle--done {
+  cursor: default;
+  opacity: 0.45;
+  pointer-events: none;
+  animation: none;
+}
+
+.tassel-crown {
+  width: clamp(24px, 3.4vw, 32px);
+  height: clamp(20px, 2.7vw, 26px);
+  border-radius: 50% 50% 35% 35%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    #ffffff,
+    var(--champagne) 55%,
+    var(--gold-deep) 100%
+  );
+  border: 1.5px solid var(--gold-bright);
+  box-shadow: 0 4px 12px rgba(155, 73, 107, 0.35);
+}
+
+.tassel-collar {
+  width: clamp(28px, 4vw, 36px);
+  height: 7px;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    var(--gold-deep),
+    var(--gold-bright),
+    var(--gold-deep)
+  );
+  margin-top: -2px;
+}
+
+.tassel-fringe {
+  width: clamp(30px, 4.4vw, 40px);
+  height: clamp(56px, 9dvh, 80px);
+  border-radius: 6px 6px 14px 14px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--gold-deep) 0px,
+    var(--gold-bright) 2px,
+    var(--champagne) 4px,
+    var(--gold-shadow) 6px
+  );
+  box-shadow: 0 10px 22px rgba(155, 73, 107, 0.35);
+}
+
+.tassel-cue {
+  margin-top: 8px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: rgba(255, 249, 247, 0.92);
+  border: 1.5px solid var(--rose-gold);
+  font-family: var(--font-rounded);
+  font-size: clamp(0.72rem, 1.5vw, 0.85rem);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  box-shadow: 0 4px 14px rgba(155, 73, 107, 0.22);
+  white-space: nowrap;
+}
+
+.curtain-instruction {
+  position: absolute;
+  bottom: max(18px, calc(var(--safe-bottom) + 16px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 38;
+  padding: 11px 22px;
+  border-radius: 999px;
+  background: rgba(255, 249, 247, 0.9);
+  border: 1.5px solid rgba(217, 160, 168, 0.78);
+  color: var(--text-primary);
+  font-family: var(--font-rounded);
+  font-size: clamp(0.8rem, 1.8vw, 0.96rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+  max-width: min(88vw, 480px);
+  backdrop-filter: blur(10px);
+  pointer-events: none;
+  box-shadow: 0 8px 24px rgba(155, 73, 107, 0.2);
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .rope-cord {
+    height: clamp(92px, 26dvh, 140px);
+    margin-top: -45px;
+  }
+  .tassel-fringe {
+    height: clamp(32px, 9dvh, 46px);
+  }
+}

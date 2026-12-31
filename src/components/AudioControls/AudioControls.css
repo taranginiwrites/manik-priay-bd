@@ -1,0 +1,37 @@
+.audio-control-btn {
+  position: fixed;
+  top: max(14px, calc(var(--safe-top) + 10px));
+  right: max(14px, calc(var(--safe-right) + 10px));
+  z-index: var(--z-controls);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(217, 160, 168, 0.72);
+  background: rgba(255, 249, 247, 0.85);
+  color: var(--text-primary);
+  font-family: var(--font-rounded);
+  font-size: clamp(0.75rem, 1.6vw, 0.86rem);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 20px rgba(155, 73, 107, 0.16);
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.audio-control-btn:hover {
+  transform: translateY(-1px) scale(1.03);
+  background: rgba(255, 225, 236, 0.95);
+  border-color: var(--rose-gold);
+}
+
+.audio-control-btn:active {
+  transform: scale(0.97);
+}
+
+.audio-control-btn--attention {
+  border-color: var(--pink-rose);
+  box-shadow: 0 0 18px rgba(244, 175, 200, 0.65);
+}

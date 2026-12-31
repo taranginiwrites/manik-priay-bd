@@ -1,0 +1,14 @@
+# Dependencies
+node_modules/
+
+# Production output
+dist/
+
+# Environment files (build-time configuration)
+.env
+.env.local
+.env.*.local
+
+# Logs & editor files
+*.log
+.DS_Store

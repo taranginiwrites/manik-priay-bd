@@ -1,0 +1,70 @@
+.birthday-gif-scene {
+  z-index: var(--z-gif);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+      circle at 50% 45%,
+      rgba(255, 249, 247, 0.55) 0%,
+      rgba(255, 225, 236, 0.3) 55%,
+      transparent 80%
+    );
+  padding: max(16px, var(--safe-top)) max(16px, var(--safe-right))
+    max(42px, calc(var(--safe-bottom) + 24px)) max(16px, var(--safe-left));
+}
+
+.birthday-gif-stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.birthday-gif-aura {
+  position: absolute;
+  width: min(72vw, 580px);
+  height: min(60dvh, 480px);
+  border-radius: 50%;
+  filter: blur(55px);
+  background: radial-gradient(
+    circle,
+    rgba(255, 249, 247, 0.85) 0%,
+    rgba(244, 175, 200, 0.45) 50%,
+    rgba(232, 221, 251, 0.3) 75%,
+    transparent 85%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.birthday-gif-media {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: min(72vw, 680px);
+  max-height: min(70dvh, 620px);
+  object-fit: contain;
+  border-radius: clamp(16px, 2.4vw, 26px);
+  border: 3px solid rgba(255, 249, 247, 0.9);
+  box-shadow: 0 22px 54px rgba(155, 73, 107, 0.22),
+    0 0 42px rgba(244, 175, 200, 0.45);
+}
+
+@media (max-width: 767px) and (orientation: portrait) {
+  .birthday-gif-media {
+    max-width: 88vw;
+    max-height: 58dvh;
+    transform: translateY(-6dvh);
+  }
+}
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .birthday-gif-media {
+    max-width: 62vw;
+    max-height: 76dvh;
+  }
+}
